@@ -28,6 +28,9 @@ jobs:
       - name: No INTERNET/network permissions (P1 privacy gate)
         run: python3 tools/check_no_internet.py
 
+      - name: No unapproved permissions or network surfaces (A9-002)
+        run: python3 tools/check_manifest_permissions.py --all
+
       - name: PII scan (A10-004)
         run: python3 tools/validate.py --pii
 
@@ -56,6 +59,9 @@ jobs:
       - name: No INTERNET/network permissions (repeat pre-build)
         run: python3 tools/check_no_internet.py
 
+      - name: No unapproved permissions or network surfaces (pre-build)
+        run: python3 tools/check_manifest_permissions.py --all
+
       - name: Gradle check + assemble debug
         shell: bash
         run: |
@@ -63,13 +69,30 @@ jobs:
           gradle --no-daemon --stacktrace check assembleDebug > /tmp/build.log 2>&1
           code=$?
           if [ $code -ne 0 ]; then
-            emit() { clean=$(printf '%s' "$1" | tr -d '\r' | cut -c1-900); echo "::error file=build.gradle.kts::$clean"; }
-            grep -A 12 -m 1 "What went wrong" /tmp/build.log | while IFS= read -r line; do emit "$line"; done
-            grep -E "^e: " /tmp/build.log | head -n 5 | while IFS= read -r line; do emit "$line"; done
-            grep -E "FAILED[[:space:]]*$" /tmp/build.log | grep -v "checkKotlinGradlePluginConfigurationErrors" | head -n 5 | while IFS= read -r line; do emit "$line"; done
+            {
+              echo "Gradle failed with exit $code. High-signal log excerpts:"
+              echo "===== e:/error/cause lines ====="
+              grep -E "^e: |^w: |Caused by: |Could not find|Could not resolve|Compilation error|What went wrong|Execution failed" /tmp/build.log | head -n 40
+              echo "===== last 25 lines ====="
+              tail -n 25 /tmp/build.log
+            } | tr -d '\r' | sed -e 's/%/%25/g' | awk '{printf "%s%%0A", $0}' | cut -c1-12000 > /tmp/annotation.txt
+            echo "::error file=build.gradle.kts::$(cat /tmp/annotation.txt)"
             exit $code
           fi
           tail -n 25 /tmp/build.log
+
+      - name: Merged-manifest permission check (A9-002)
+        shell: bash
+        run: |
+          set +e
+          python3 tools/check_manifest_permissions.py --merged > /tmp/merged.log 2>&1
+          code=$?
+          if [ $code -ne 0 ]; then
+            cat /tmp/merged.log
+            sed -e 's/%/%25/g' -e 's/\r//g' /tmp/merged.log | head -n 20 | while IFS= read -r line; do echo "::error::$line"; done
+            exit $code
+          fi
+          cat /tmp/merged.log
 
   contracts-test:
     name: Contracts unit tests (JVM)

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FinTrack</string>
+    <string name="app_name_desc">FinTrack — निजी ऑन-डिवाइस वित्तीय ट्रैकर</string>
+
+    <string name="tab_home">होम</string>
+    <string name="tab_transactions">लेनदेन</string>
+    <string name="tab_needs_attention">ध्यान चाहिए</string>
+    <string name="tab_settings">सेटिंग्स</string>
+
+    <string name="home_month_summary">इस महीना</string>
+    <string name="home_income">आय</string>
+    <string name="home_expenses">खर्च</string>
+    <string name="home_net">शुद्ध</string>
+    <string name="home_needs_attention">ध्यान चाहिए</string>
+    <string name="home_needs_attention_count">%1$d चीज़ को आपकी जाँच चाहिए</string>
+    <string name="home_needs_attention_desc">%1$d चीज़ को आपकी जाँच चाहिए। ध्यान चाहिए खोलें।</string>
+    <string name="home_privacy_note">सारा डेटा इसी फ़ोन पर रहता है। FinTrack को इंटरनेट की अनुमति नहीं है।</string>
+
+    <string name="transactions_title">हाल के लेनदेन</string>
+    <string name="transactions_unknown_merchant">अज्ञात व्यापारी</string>
+    <string name="transactions_category">श्रेणी: %1$s</string>
+    <string name="transactions_synthetic_note">सिर्फ़ डेमो डेटा — संश्लेषित लेनदेन, अभी असली SMS नहीं।</string>
+
+    <string name="review_demo_item">Example Bank का SMS नहीं पढ़ा जा सका। बही में जोड़ने से पहले राशि, खाता और व्यापारी जाँचें।</string>
+    <string name="review_note">हर चीज़ बताती है कि क्यों जाँच चाहिए। पुष्टि करें, संपादित करें, श्रेणी चुनें, ट्रांसफ़र चिह्नित करें, मर्ज करें या नज़रअंदाज़ करें। एक सुधार को नियम बनाने का विकल्प ध्यान चाहिए माइलस्टोन के साथ आएगा।</string>
+
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_app_lock">ऐप लॉक (PIN या बायोमेट्रिक) वैकल्पिक है और सुरक्षा माइलस्टोन के साथ आएगा।</string>
+    <string name="settings_hide_balances">शेष राशि छिपाना उसी गोपनीयता माइलस्टोन में आएगा।</string>
+    <string name="settings_delete_all">सारा डेटा हटाएँ डेटाबेस, कुंजियाँ, कैश और शेड्यूल हटा देगा। कहीं और रखी बैकअप फ़ाइलें अलग से हटानी होंगी।</string>
+    <string name="settings_no_internet">इस बिल्ड में INTERNET अनुमति नहीं है और कोई नेटवर्क कॉल नहीं होता।</string>
+    <string name="settings_demo_data">यह स्क्रीन SQLCipher रिपॉज़िटरी आने तक contract-fake डेमो डेटा दिखाती है।</string>
+</resources>

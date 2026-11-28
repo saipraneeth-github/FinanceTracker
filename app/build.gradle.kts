@@ -50,5 +50,4 @@ dependencies {
     implementation(project(":modules:security"))
     implementation(project(":design-system"))
     implementation(libs.kotlinx.coroutines.core)
-    implementation(libs.workmanager.ktx)
 }

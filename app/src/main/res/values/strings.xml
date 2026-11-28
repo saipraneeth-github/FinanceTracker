@@ -1,4 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">FinTrack</string>
+    <string name="app_name_desc">FinTrack — private on-device finance tracker</string>
+
+    <string name="tab_home">Home</string>
+    <string name="tab_transactions">Transactions</string>
+    <string name="tab_needs_attention">Needs Attention</string>
+    <string name="tab_settings">Settings</string>
+
+    <string name="home_month_summary">This month</string>
+    <string name="home_income">Income</string>
+    <string name="home_expenses">Expenses</string>
+    <string name="home_net">Net</string>
+    <string name="home_needs_attention">Needs Attention</string>
+    <string name="home_needs_attention_count">%1$d item needs your review</string>
+    <string name="home_needs_attention_desc">%1$d item needs your review. Open Needs Attention.</string>
+    <string name="home_privacy_note">Everything stays on this phone. FinTrack has no internet permission.</string>
+
+    <string name="transactions_title">Recent transactions</string>
+    <string name="transactions_unknown_merchant">Unknown merchant</string>
+    <string name="transactions_category">Category: %1$s</string>
+    <string name="transactions_synthetic_note">Demo data only — synthetic transactions, no real SMS yet.</string>
+
+    <string name="review_demo_item">Example Bank SMS could not be parsed. Check the amount, account, and merchant before saving it to your ledger.</string>
+    <string name="review_note">Each item explains why it needs attention. Confirm, edit, set a category, mark a transfer, merge, or ignore. Turning one fix into a rule is coming with the Needs Attention milestone.</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_app_lock">App lock (PIN or biometric) is optional and lands with the security milestone.</string>
+    <string name="settings_hide_balances">Hide balances is planned for the same privacy milestone.</string>
+    <string name="settings_delete_all">Delete all data will remove the database, keys, caches, and schedules. Backup files elsewhere must be deleted separately.</string>
+    <string name="settings_no_internet">This build has no INTERNET permission and makes no network calls.</string>
+    <string name="settings_demo_data">This screen shows contract-fake demo data until SQLCipher repositories and repositories land.</string>
 </resources>

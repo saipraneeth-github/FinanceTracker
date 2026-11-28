@@ -2,6 +2,14 @@
 
 Newest entries first. Every agent appends after each work session (see CONTRIBUTING §7).
 
+## 2026-11-28, A5/A6/A9 (pending actionable items — CI verification in progress)
+- Done: Android SQLCipher integration draft (`SqlCipherDatabase`/`SqlCipherKeyStore`: random 256-bit DB key, Android Keystore AES-GCM wrapping, SQLCipher open + schema bootstrap, wipe path) using the maintained `net.zetetic:sqlcipher-android:4.5.4` artifact; `allowBackup=false` plus `data_extraction_rules.xml`/`backup_rules.xml`. App shell A6-002: plain-view navigation (Home/Transactions/Needs Attention/Settings) wired to contract fakes, EN+HI strings, Indian-grouped amounts, synthetic demo data only. A9-002: `tools/check_manifest_permissions.py` fails on forbidden/unapproved permissions and banned network surfaces; CI checks source and merged manifests — verified green in run 46149986746 (step 8). Unused WorkManager dependency was dropped because it injected WAKE_LOCK/FOREGROUND_SERVICE into the merged manifest. A9-013: Google Play SMS Permissions Declaration draft at `docs/play-store-declaration.md` (NOT submitted; legal review still pending).
+- Next: A9 review of SQLCipher/Keystore implementation; encrypted-open test (A5-002 completion); on-device accessibility pass (A6-002 completion); repository wiring A5-003; SMS permission RFC before any M1 ingestion work; legal review before any public release.
+- Blocked by: legal review (launch blocker); owner/A9 submission of Play Permissions Declaration; real SMS samples; CODEOWNERS/branch protection owner actions.
+- Ideas / RFCs proposed: permission RFC will be required before adding READ_SMS/RECEIVE_SMS (A1/M1).
+- Assumptions made: SQLCipher receives a high-entropy random key at first open; Keystore wrapping is standard AES/GCM (no custom primitives); raw SMS remains unpersisted by default; Play declaration is a draft only and not a claim of Play approval; demo UI uses synthetic data and fakes only.
+- Open questions for the owner: confirm whether `READ_SMS`/`RECEIVE_SMS` RFC should be filed for M1 now, and confirm signing/release ownership ahead of Play submission (A0-009/A9-012/A9-013).
+
 ## 2026-11-28, A0/A5/A6/A9 (M0 gaps: data schema, design system, threat model)
 - Done:
   - **A5-001:** `modules/data/src/commonMain/kotlin/fintrack/data/DatabaseSchema.kt` — physical schema v1 draft (integer `*_minor`, ISO-8601 UTC text, UUID-like IDs, FK/constraints/indexes, `schema_meta`, `settings`); `docs/data-schema.md` documents conventions and non-goals. SQLCipher/Keystore wiring remains A5-002.
