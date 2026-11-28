@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fintrack.example/contracts/schemas/transaction.schema.json",
+  "title": "Transaction",
+  "type": "object",
+  "required": ["id", "accountId", "direction", "amountMinor", "currency", "occurredAt"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "accountId": { "type": "string" },
+    "direction": { "enum": ["debit", "credit"] },
+    "amountMinor": { "type": "integer", "description": "Integer paise. Never a float." },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "occurredTz": { "type": "string" },
+    "merchantId": { "type": ["string", "null"] },
+    "rawMerchant": { "type": ["string", "null"] },
+    "categoryId": { "type": ["string", "null"] },
+    "note": { "type": ["string", "null"] },
+    "balanceAfterMinor": { "type": ["integer", "null"] },
+    "refId": { "type": ["string", "null"] },
+    "status": { "enum": ["confirmed", "pending_review", "ignored"] },
+    "source": { "enum": ["sms", "notification", "manual", "import"] },
+    "sourceMessageId": { "type": ["string", "null"] },
+    "templateId": { "type": ["string", "null"] },
+    "importBatchId": { "type": ["string", "null"] },
+    "explanation": { "type": "string" },
+    "linkedTxId": { "type": ["string", "null"] },
+    "isTransfer": { "type": "boolean" },
+    "tags": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": true
+}

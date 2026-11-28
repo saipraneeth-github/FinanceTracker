@@ -1,0 +1,32 @@
+# Android / Gradle
+.gradle/
+build/
+*/build/
+*.iml
+.idea/
+local.properties
+*.apk
+*.aab
+
+# Kotlin / JVM
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# OS / editors
+.DS_Store
+.vscode/
+*.swp
+*~
+
+# Secrets / local data — never commit
+*.keystore
+*.jks
+*.ftbk
+*.enc
+.env
+local.properties
+
+# Test / tooling
+coverage/
+*.log

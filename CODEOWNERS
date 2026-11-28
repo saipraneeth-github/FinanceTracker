@@ -1,0 +1,83 @@
+# CODEOWNERS for FinTrack
+#
+# HOW TO USE
+# 1. Replace @YOUR_GITHUB_USERNAME with the project owner's GitHub handle.
+# 2. AI agents usually do not have GitHub accounts. Create one GitHub team or
+#    machine account per agent (for example @YOUR_ORG/a1-ingestion), or map several
+#    agents to one handle. The folder-to-agent mapping below is what matters.
+# 3. In GitHub: Settings > Branches > protect `main`, and enable
+#    "Require review from Code Owners" and "Require status checks to pass".
+#
+# GitHub applies the LAST matching pattern, so general rules come first
+# and specific rules come later.
+
+# Default owner: everything not listed below
+*                                   @YOUR_GITHUB_USERNAME
+
+# A0: Architect / Orchestrator
+/contracts/                         @YOUR_ORG/a0-architect
+/docs/                              @YOUR_ORG/a0-architect
+/docs/PLAN.md                       @YOUR_ORG/a0-architect @YOUR_GITHUB_USERNAME
+/docs/rfcs/                         @YOUR_ORG/a0-architect
+/docs/adr/                          @YOUR_ORG/a0-architect
+/CONTRIBUTING.md                    @YOUR_ORG/a0-architect
+/CODEOWNERS                         @YOUR_ORG/a0-architect @YOUR_GITHUB_USERNAME
+/tasks/                             @YOUR_ORG/a0-architect
+
+# A1: SMS Ingestion
+/modules/ingestion/                 @YOUR_ORG/a1-ingestion
+
+# A2: Parser Engine
+/modules/parser/                    @YOUR_ORG/a2-parser
+/template-packs/                    @YOUR_ORG/a2-parser
+
+# A3: Normalization and Categorization
+/modules/categorizer/               @YOUR_ORG/a3-categorizer
+
+# A4: Review Queue and Learning
+/modules/review/                    @YOUR_ORG/a4-review
+
+# A5: Data and Storage
+/modules/data/                      @YOUR_ORG/a5-data
+/tools/fintrack-cli/                @YOUR_ORG/a5-data
+
+# A6: App Shell and UX
+/app/                               @YOUR_ORG/a6-app
+/design-system/                     @YOUR_ORG/a6-app
+
+# A7: Money Features
+/modules/budget/                    @YOUR_ORG/a7-money
+/modules/goals/                     @YOUR_ORG/a7-money
+/modules/reports/                   @YOUR_ORG/a7-money
+
+# A8: Reconciliation
+/modules/reconcile/                 @YOUR_ORG/a8-reconcile
+
+# A9: Security and Privacy
+/modules/security/                  @YOUR_ORG/a9-security
+/docs/privacy/                      @YOUR_ORG/a9-security @YOUR_GITHUB_USERNAME
+/SECURITY.md                        @YOUR_ORG/a9-security
+
+# A10: QA and Test Data
+/tests/                             @YOUR_ORG/a10-qa
+/test-corpus/                       @YOUR_ORG/a10-qa
+/.github/                           @YOUR_ORG/a10-qa @YOUR_ORG/a0-architect
+
+# A11: Accessibility, i18n, Docs
+/locales/                           @YOUR_ORG/a11-docs
+/docs/guides/                       @YOUR_ORG/a11-docs
+/docs/formats/                      @YOUR_ORG/a11-docs @YOUR_ORG/a5-data @YOUR_ORG/a9-security
+
+# A12: Imports and Alternative Inputs
+/modules/import/                    @YOUR_ORG/a12-import
+
+# Cross-cutting files that need extra review
+# Any permission change needs security approval
+/app/src/main/AndroidManifest.xml   @YOUR_ORG/a9-security @YOUR_ORG/a6-app @YOUR_ORG/a0-architect
+# Dependency changes need security review
+/gradle/libs.versions.toml          @YOUR_ORG/a9-security @YOUR_ORG/a0-architect
+/build.gradle.kts                   @YOUR_ORG/a0-architect
+# Backup crypto code is reviewed by both data and security owners
+/modules/data/src/**/backup/        @YOUR_ORG/a5-data @YOUR_ORG/a9-security
+# Parsing rules for India are shared between parser and QA
+/test-corpus/india/                 @YOUR_ORG/a10-qa @YOUR_ORG/a2-parser
