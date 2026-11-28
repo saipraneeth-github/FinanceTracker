@@ -7,6 +7,7 @@ package fintrack.contracts
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.datetime.Clock
 import kotlinx.datetime.Instant
 
 class FakeMessageSource(private val messages: List<RawSms> = emptyList()) : MessageSource {
@@ -44,7 +45,7 @@ class FakeReviewQueue : ReviewQueue {
     override fun enqueue(item: ReviewItem) { items.value = items.value + item }
     override fun observe(): Flow<List<ReviewItem>> = items
     override fun resolve(id: Id, resolution: Resolution, createRule: Boolean) {
-        items.value = items.value.map { if (it.id == id) it.copy(resolvedAt = Instant.now(), resolution = resolution) else it }
+        items.value = items.value.map { if (it.id == id) it.copy(resolvedAt = Clock.System.now(), resolution = resolution) else it }
     }
 }
 
