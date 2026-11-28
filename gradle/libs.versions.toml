@@ -8,7 +8,6 @@ datetime = "0.6.2"
 sqlcipher = "4.5.4"
 androidxSqlite = "2.2.0"
 libsodium = "1.0.18"
-workmanager = "2.9.0"
 composeBom = "2024.09.00"
 junit = "4.13.2"
 kotlinTest = "2.0.20"
@@ -21,7 +20,6 @@ kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.
 sqlcipher-android = { module = "net.zetetic:sqlcipher-android", version.ref = "sqlcipher" }
 androidx-sqlite = { module = "androidx.sqlite:sqlite", version.ref = "androidxSqlite" }
 libsodium-android = { module = "org.libsodium:libsodium-android", version.ref = "libsodium" }
-workmanager-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "workmanager" }
 junit = { module = "junit:junit", version.ref = "junit" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlinTest" }
 

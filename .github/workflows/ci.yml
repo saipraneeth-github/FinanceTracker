@@ -82,7 +82,17 @@ jobs:
           tail -n 25 /tmp/build.log
 
       - name: Merged-manifest permission check (A9-002)
-        run: python3 tools/check_manifest_permissions.py --merged
+        shell: bash
+        run: |
+          set +e
+          python3 tools/check_manifest_permissions.py --merged > /tmp/merged.log 2>&1
+          code=$?
+          if [ $code -ne 0 ]; then
+            cat /tmp/merged.log
+            sed -e 's/%/%25/g' -e 's/\r//g' /tmp/merged.log | head -n 20 | while IFS= read -r line; do echo "::error::$line"; done
+            exit $code
+          fi
+          cat /tmp/merged.log
 
   contracts-test:
     name: Contracts unit tests (JVM)
