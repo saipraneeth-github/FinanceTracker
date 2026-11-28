@@ -7,8 +7,7 @@ import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
-import kotlinx.datetime.Clock
-import net.sqlcipher.database.SQLiteDatabase
+import net.zetetic.database.sqlcipher.SQLiteDatabase
 import java.security.KeyStore
 import java.security.SecureRandom
 import javax.crypto.Cipher
@@ -20,15 +19,14 @@ class SqlCipherKeyStore(private val context: Context) {
     private val prefs by lazy { context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE) }
     private val random = SecureRandom()
 
-    fun getOrCreateDatabasePassphrase(): String {
+    fun getOrCreateDatabaseKey(): ByteArray {
         val wrapped = prefs.getString(KEY_WRAPPED, null)
         val iv = prefs.getString(KEY_IV, null)
-        val keyBytes = if (wrapped == null || iv == null) {
+        return if (wrapped == null || iv == null) {
             ByteArray(DB_KEY_BYTES).also(random::nextBytes).also { storeWrapped(it) }
         } else {
             unwrap(Base64.decode(wrapped, Base64.NO_WRAP), Base64.decode(iv, Base64.NO_WRAP))
         }
-        return keyBytes.joinToString(separator = "") { byte -> "%02x".format(byte) }
     }
 
     fun wipeLocalKeyState() {
@@ -81,13 +79,12 @@ class SqlCipherKeyStore(private val context: Context) {
 class SqlCipherDatabase(private val context: Context) {
     private val keyStore = SqlCipherKeyStore(context)
 
+    /** Opens the database. Close the returned handle when no longer needed. */
     fun open(): SQLiteDatabase {
         val file = context.getDatabasePath(DB_NAME)
         file.parentFile?.mkdirs()
-        val passphrase = keyStore.getOrCreateDatabasePassphrase()
-        val database = SQLiteDatabase.openOrCreateDatabase(file.absolutePath, passphrase, null)
-        initialize(database)
-        return database
+        val dbKey = keyStore.getOrCreateDatabaseKey()
+        return SQLiteDatabase.openOrCreateDatabase(file.absolutePath, dbKey, null).also { initialize(it) }
     }
 
     fun wipeLocalDatabaseAndKeys() {
@@ -105,7 +102,10 @@ class SqlCipherDatabase(private val context: Context) {
             if (cursor.moveToFirst()) cursor.getInt(0) else null
         }
         when {
-            version == null -> database.execSQL("INSERT INTO schema_meta(version, applied_at) VALUES (${DatabaseSchema.SCHEMA_VERSION}, '${Clock.System.now()}')")
+            version == null -> {
+                val now = java.time.Instant.now().toString() // ISO-8601 UTC; no quotes to escape
+                database.execSQL("INSERT INTO schema_meta(version, applied_at) VALUES (${DatabaseSchema.SCHEMA_VERSION}, '$now')")
+            }
             version > DatabaseSchema.SCHEMA_VERSION -> throw IllegalStateException("FinTrack database was created by a newer app version")
             version < DatabaseSchema.SCHEMA_VERSION -> throw IllegalStateException("FinTrack database migration $version to ${DatabaseSchema.SCHEMA_VERSION} is not wired yet (A5-004)")
         }

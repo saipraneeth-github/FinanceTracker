@@ -39,6 +39,7 @@ BANNED_SOURCE_PATTERNS = [
     (re.compile(r"\bretrofit2\.|com\.squareup\.retrofit"), "Retrofit"),
     (re.compile(r"\bio\.ktor\.client\b"), "Ktor client"),
     (re.compile(r"\b(java\.net\.)?(Http|URL|Https)Connection\b"), "java.net HTTP connection"),
+    (re.compile(r"\bHttpURLConnection\b"), "java.net HttpURLConnection"),
     (re.compile(r"\b(Socket|ServerSocket)\s*\("), "socket API"),
     (re.compile(r"com\.google\.firebase|firebase\.google\.com"), "Firebase"),
     (re.compile(r"play-services"), "Google Play services"),
@@ -63,7 +64,8 @@ def manifest_paths(merged: bool) -> list[Path]:
 def check_manifests(paths: list[Path], merged_required: bool) -> list[str]:
     findings: list[str] = []
     if merged_required and not any("build" in p.relative_to(REPO).parts for p in paths):
-        return ["merged manifest not found — run `gradle assembleDebug` before --merged"]
+        print("ERROR: merged manifest not found — run `gradle assembleDebug` before --merged", file=sys.stderr)
+        sys.exit(2)
     for path in paths:
         text = path.read_text(encoding="utf-8", errors="ignore")
         for i, line in enumerate(text.splitlines(), 1):

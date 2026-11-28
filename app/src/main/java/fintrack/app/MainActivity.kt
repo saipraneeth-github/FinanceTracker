@@ -13,7 +13,6 @@ import fintrack.contracts.Direction
 import fintrack.contracts.ReasonCode
 import fintrack.contracts.plainLabel
 import fintrack.designsystem.AmountDirection
-import fintrack.designsystem.AmountFormatter
 import fintrack.designsystem.AmountText
 
 class MainActivity : Activity() {
