@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fintrack.example/contracts/schemas/account.schema.json",
+  "title": "Account",
+  "type": "object",
+  "required": ["id", "name", "type", "institution", "currency"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "type": { "enum": ["bank", "card", "wallet", "cash"] },
+    "institution": { "type": "string" },
+    "last4": { "type": ["string", "null"], "pattern": "^[0-9]{4}$" },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "openingBalanceMinor": { "type": "integer" },
+    "archived": { "type": "boolean" }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fintrack.example/contracts/schemas/source_message.schema.json",
+  "title": "SourceMessage",
+  "type": "object",
+  "required": ["id", "sender", "receivedAt", "bodyRedacted", "hash"],
+  "properties": {
+    "id": { "type": "string" },
+    "sender": { "type": "string", "minLength": 1 },
+    "receivedAt": { "type": "string", "format": "date-time" },
+    "bodyRedacted": { "type": "string" },
+    "bodyEncrypted": { "type": ["string", "null"] },
+    "hash": { "type": "string", "minLength": 1 },
+    "processedAt": { "type": ["string", "null"], "format": "date-time" }
+  },
+  "additionalProperties": true
+}

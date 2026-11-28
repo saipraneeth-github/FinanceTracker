@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fintrack.example/contracts/schemas/merchant.schema.json",
+  "title": "Merchant",
+  "type": "object",
+  "required": ["id", "canonicalName"],
+  "properties": {
+    "id": { "type": "string" },
+    "canonicalName": { "type": "string", "minLength": 1 },
+    "aliases": { "type": "array", "items": { "type": "string" } },
+    "defaultCategoryId": { "type": ["string", "null"] }
+  },
+  "additionalProperties": true
+}

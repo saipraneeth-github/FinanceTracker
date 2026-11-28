@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fintrack.example/contracts/schemas/rule.schema.json",
+  "title": "Rule",
+  "type": "object",
+  "required": ["id", "matchers", "action"],
+  "properties": {
+    "id": { "type": "string" },
+    "matchers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["field", "op", "value"],
+        "properties": {
+          "field": { "enum": ["merchant", "amount", "account", "direction", "note", "sender"] },
+          "op": { "enum": ["equals", "contains", "starts_with", "regex", "gt", "lt"] },
+          "value": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["set_category", "set_merchant", "mark_transfer", "ignore"] },
+        "categoryId": { "type": ["string", "null"] },
+        "merchant": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "priority": { "type": "integer" },
+    "createdFrom": { "enum": ["user", "auto"] }
+  },
+  "additionalProperties": true
+}

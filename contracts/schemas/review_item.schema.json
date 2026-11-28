@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fintrack.example/contracts/schemas/review_item.schema.json",
+  "title": "ReviewItem",
+  "type": "object",
+  "required": ["id", "reasonCode", "createdAt"],
+  "properties": {
+    "id": { "type": "string" },
+    "txId": { "type": ["string", "null"] },
+    "messageId": { "type": ["string", "null"] },
+    "reasonCode": {
+      "enum": [
+        "UNPARSED_FINANCIAL",
+        "UNKNOWN_SENDER",
+        "LOW_PARSE_CONFIDENCE",
+        "UNKNOWN_MERCHANT",
+        "LOW_CATEGORY_CONFIDENCE",
+        "POSSIBLE_DUPLICATE",
+        "POSSIBLE_TRANSFER",
+        "AMBIGUOUS_ACCOUNT",
+        "ANOMALY"
+      ]
+    },
+    "suggestedFix": { "type": ["string", "null"] },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "resolvedAt": { "type": ["string", "null"], "format": "date-time" },
+    "resolution": {
+      "type": ["object", "null"],
+      "description": "Discriminated union on 'type': confirm | edit | set_category | mark_transfer | merge | ignore"
+    }
+  },
+  "additionalProperties": true
+}

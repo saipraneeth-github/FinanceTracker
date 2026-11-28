@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  repo-checks:
+    name: Repo checks (PII, schemas, packs, network gate)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install validator deps
+        run: python -m pip install --no-cache-dir jsonschema PyYAML
+
+      - name: No INTERNET/network permissions (P1 privacy gate)
+        run: python3 tools/check_no_internet.py
+
+      - name: PII scan (A10-004)
+        run: python3 tools/validate.py --pii
+
+      - name: JSON Schemas + corpus NDJSON validation
+        run: python3 tools/validate.py --schemas
+
+      - name: Template pack lint
+        run: python3 tools/validate.py --packs
+
+  build-and-test:
+    name: Build and unit tests (Gradle)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: No INTERNET/network permissions (repeat pre-build)
+        run: python3 tools/check_no_internet.py
+
+      - name: Gradle check + assemble debug
+        run: gradle --no-daemon --stacktrace check assembleDebug
+
+  contracts-test:
+    name: Contracts unit tests (JVM)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Run contracts tests
+        run: gradle --no-daemon :contracts:jvmTest

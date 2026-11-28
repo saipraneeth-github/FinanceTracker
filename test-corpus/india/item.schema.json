@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fintrack.example/test-corpus/item.schema.json",
+  "title": "CorpusItem",
+  "type": "object",
+  "required": ["id", "origin", "sender", "body", "expected"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "origin": { "enum": ["synthetic", "redacted-real"] },
+    "sender": { "type": "string" },
+    "body": { "type": "string" },
+    "expected": {
+      "type": "object",
+      "required": ["filter", "route"],
+      "properties": {
+        "filter": { "enum": ["FINANCIAL", "OTP", "PROMO", "PERSONAL", "UNKNOWN"] },
+        "parse": {
+          "type": "object",
+          "properties": {
+            "amountMinor": { "type": "integer", "minimum": 0 },
+            "direction": { "enum": ["debit", "credit"] },
+            "accountLast4": { "type": "string", "pattern": "^[0-9]{4}$" },
+            "merchant": { "type": "string" },
+            "refId": { "type": "string" },
+            "balanceAfterMinor": { "type": "integer" },
+            "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+          },
+          "additionalProperties": true
+        },
+        "category": { "type": "string" },
+        "route": { "enum": ["ledger", "review", "drop"] },
+        "reasonCode": {
+          "enum": [
+            "UNPARSED_FINANCIAL",
+            "UNKNOWN_SENDER",
+            "LOW_PARSE_CONFIDENCE",
+            "UNKNOWN_MERCHANT",
+            "LOW_CATEGORY_CONFIDENCE",
+            "POSSIBLE_DUPLICATE",
+            "POSSIBLE_TRANSFER",
+            "AMBIGUOUS_ACCOUNT",
+            "ANOMALY"
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

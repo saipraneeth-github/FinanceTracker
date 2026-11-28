@@ -23,6 +23,22 @@ the phone. Everything can be exported or restored on a new phone from one encryp
 4. **Contract-first.** Agents work in parallel against `/contracts` and fakes.
 5. **Portable.** One `.ftbk` file moves everything. Open formats let users leave.
 
+## Build
+
+Requirements: JDK 21 (Temurin), Gradle 8.10.2, Android SDK platform 34. CI pins these exactly.
+
+```bash
+# Fast local gates (no Android SDK needed):
+python3 tools/validate.py              # PII scan + JSON Schema / corpus NDJSON + pack lint
+python3 tools/check_no_internet.py     # no INTERNET/network permissions anywhere
+
+# Full build (CI runs this — .github/workflows/ci.yml):
+gradle check assembleDebug
+gradle :contracts:jvmTest
+```
+
+There is no Gradle wrapper JAR committed yet (see ADR 0001); use a system `gradle` or let CI run it.
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).
