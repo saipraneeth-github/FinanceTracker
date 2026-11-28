@@ -84,7 +84,7 @@ class SqlCipherDatabase(private val context: Context) {
         val file = context.getDatabasePath(DB_NAME)
         file.parentFile?.mkdirs()
         val dbKey = keyStore.getOrCreateDatabaseKey()
-        return SQLiteDatabase.openOrCreateDatabase(file.absolutePath, dbKey, null).also { initialize(it) }
+        return SQLiteDatabase.openOrCreateDatabase(file.absolutePath, dbKey, null, null).also { initialize(it) }
     }
 
     fun wipeLocalDatabaseAndKeys() {

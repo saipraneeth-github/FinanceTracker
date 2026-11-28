@@ -21,6 +21,8 @@ kotlin {
         androidMain.dependencies {
             // Audited SQLCipher build; all crypto remains inside libsodium/SQLCipher/Android Keystore.
             implementation(libs.sqlcipher.android)
+            // Required on the compile classpath: androidx.sqlite.db.SupportSQLiteDatabase is a public supertype of SQLCipher's database handle.
+            api(libs.androidx.sqlite)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
