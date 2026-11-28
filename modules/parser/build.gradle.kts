@@ -1,3 +1,4 @@
+@file:OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
 // FinTrack module :modules:parser — see README.md for owner and tasks.
 // Depends ONLY on :contracts. Never on another module's internals.
 plugins {
@@ -6,11 +7,11 @@ plugins {
 }
 
 kotlin {
-    jvm()
-    androidTarget()
-
-    compilerOptions {
-        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    jvm {
+        compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
+    }
+    androidTarget {
+        compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
     }
 
     sourceSets {

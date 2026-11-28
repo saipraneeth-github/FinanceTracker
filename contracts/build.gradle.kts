@@ -1,3 +1,4 @@
+@file:OptIn(org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi::class)
 // FinTrack contracts module (A0-002/003/005). Owner: A0.
 // Pure Kotlin Multiplatform: KMP android library consumers get it as an AAR, JVM tools (fintrack-cli) as a jar.
 plugins {
@@ -6,11 +7,11 @@ plugins {
 }
 
 kotlin {
-    jvm()
-    androidTarget()
-
-    compilerOptions {
-        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    jvm {
+        compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
+    }
+    androidTarget {
+        compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
     }
 
     sourceSets {
