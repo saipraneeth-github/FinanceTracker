@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FinTrack Hindi strings — starter (A11-003). Must be reviewed by a native speaker. -->
+<resources>
+    <string name="app_name">FinTrack</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">FinTrack में स्वागत है</string>
+    <string name="onboarding_welcome_body">FinTrack आपके फ़ोन पर बैंक SMS पढ़ता है, एक साफ़ बही बनाता है, और सिर्फ़ उसी बारे में पूछता है जो वह समझ नहीं पाता। सारा डेटा आपके फ़ोन पर ही रहता है। कोई इंटरनेट कनेक्शन नहीं है।</string>
+    <string name="onboarding_privacy_title">आपका डेटा इसी फ़ोन पर रहता है</string>
+    <string name="onboarding_privacy_body">FinTrack सिर्फ़ वित्तीय SMS पढ़ता है। OTP, ऑफ़र और निजी संदेश कभी संग्रहित नहीं किए जाते। आप सेटिंग्स में कभी भी सारा डेटा हटा सकते हैं।</string>
+    <string name="onboarding_permission_title">क्या FinTrack को SMS पढ़ने की अनुमति दें?</string>
+    <string name="onboarding_permission_body">FinTrack को आपका बही बनाने के लिए बैंक और कार्ड SMS पढ़ने की अनुमति चाहिए। आप Android सेटिंग्स में यह अनुमति कभी भी वापस ले सकते हैं।</string>
+    <string name="onboarding_start_fresh">नया शुरू करें</string>
+    <string name="onboarding_restore">फ़ाइल से बहाल करें</string>
+    <string name="onboarding_continue">आगे बढ़ें</string>
+    <string name="onboarding_allow">अनुमति दें</string>
+    <string name="onboarding_not_now">अभी नहीं</string>
+
+    <!-- Home / Needs Attention -->
+    <string name="home_needs_attention">ध्यान चाहिए</string>
+    <string name="home_needs_attention_count">%1$d चीज़ों को आपकी जाँच चाहिए</string>
+    <string name="home_month_summary">इस महीना</string>
+    <string name="home_income">आय</string>
+    <string name="home_expenses">खर्च</string>
+    <string name="home_net">शुद्ध</string>
+
+    <!-- Backup -->
+    <string name="backup_title">बैकअप</string>
+    <string name="backup_passphrase_hint">बैकअप पासफ़्रेज़</string>
+    <string name="backup_passphrase_help">कम से कम 12 अक्षर या कई यादृच्छिक शब्द इस्तेमाल करें। अगर आप यह पासफ़्रेज़ भूल गए और रिकवरी कुंजी नहीं है, तो बैकअप नहीं खुल पाएगा।</string>
+    <string name="backup_recovery_title">रिकवरी कुंजी</string>
+    <string name="backup_recovery_body">इन 24 शब्दों को कागज़ पर लिखकर सुरक्षित रखें। जिनके पास ये शब्द होंगे, वे हर बैकअप खोल सकते हैं। खो जाने पर ये वापस नहीं मिलेंगे।</string>
+    <string name="backup_unencrypted_warning">इस फ़ाइल में आपका वित्तीय इतिहास है और यह सुरक्षित नहीं है। जो भी इसे पाएगा, वह इसे पढ़ सकेगा।</string>
+
+    <!-- Errors (plain language for FTBK_* codes) -->
+    <string name="error_not_a_backup">यह FinTrack बैकअप फ़ाइल नहीं है।</string>
+    <string name="error_update_app">यह फ़ाइल खोलने के लिए FinTrack अपडेट करें।</string>
+    <string name="error_wrong_passphrase">यह पासफ़्रेज़ काम नहीं किया।</string>
+    <string name="error_file_damaged">फ़ाइल खराब है।</string>
+    <string name="error_file_incomplete">फ़ाइल अधूरी है। कृपया फिर से कॉपी करें।</string>
+    <string name="error_file_changed">फ़ाइल बदल गई है या खराब हो गई है।</string>
+    <string name="error_file_unsafe">फ़ाइल असुरक्षित लगती है और खोली नहीं गई।</string>
+
+    <!-- Settings -->
+    <string name="settings_delete_all">सारा डेटा हटाएँ</string>
+    <string name="settings_delete_all_confirm">इससे इस फ़ोन से आपकी बही, संदेश, कुंजियाँ और बैकअप सेटिंग्स हट जाएँगी। कहीं और सहेजी गई बैकअप फ़ाइलें रहेंगी और उन्हें अलग से हटाना होगा। यह वापस नहीं होगा।</string>
+</resources>

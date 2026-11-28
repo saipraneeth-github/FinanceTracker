@@ -1,0 +1,15 @@
+# SYNTHETIC EXAMPLE ONLY — not a real bank. Do not use as a real template.
+# Real packs stay `needs-real-sample` until a redacted real SMS verifies them.
+# See CONTRIBUTING §10 and docs/PLAN.md §9.
+id: example-bank-upi-debit-v1
+status: synthetic-example
+senders: ["*EXBANK"]
+direction: debit
+pattern: "(?i)Rs\\.?\\s?(?<amount>[\\d,]+\\.?\\d*) debited.*?A/c\\s?\\w*?(?<acct>\\d{4}).*?(?:to|VPA)\\s(?<merchant>\\S+).*?UPI Ref\\s?(?<ref>\\d+)"
+tests:
+  - input: "Rs.450.00 debited from A/c XX1234 to VPA shop@upi. UPI Ref 123456789012"
+    expect: { amount: 45000, direction: debit, acct: "1234", merchant: "shop@upi", ref: "123456789012" }
+  - input: "Rs.1,00,000.00 debited from A/c XX5678 to VPA payee@upi. UPI Ref 987654321098"
+    expect: { amount: 10000000, direction: debit, acct: "5678", merchant: "payee@upi", ref: "987654321098" }
+  - input: "Your OTP is 123456. Do not share."
+    expect: { no_match: true }

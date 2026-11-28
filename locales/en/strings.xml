@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FinTrack English strings — starter (A11-001). No hard-coded strings in UI code. -->
+<resources>
+    <string name="app_name">FinTrack</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">Welcome to FinTrack</string>
+    <string name="onboarding_welcome_body">FinTrack reads your bank SMS on this phone, builds a clean ledger, and asks you only about what it cannot figure out. All data stays on your phone. There is no internet connection.</string>
+    <string name="onboarding_privacy_title">Your data stays on this phone</string>
+    <string name="onboarding_privacy_body">FinTrack reads only financial SMS. OTPs, offers, and personal messages are never stored. You can delete all data at any time in Settings.</string>
+    <string name="onboarding_permission_title">Allow FinTrack to read SMS?</string>
+    <string name="onboarding_permission_body">FinTrack needs permission to read bank and card SMS so it can build your ledger. You can revoke this permission anytime in Android Settings.</string>
+    <string name="onboarding_start_fresh">Start fresh</string>
+    <string name="onboarding_restore">Restore from file</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="onboarding_allow">Allow</string>
+    <string name="onboarding_not_now">Not now</string>
+
+    <!-- Home / Needs Attention -->
+    <string name="home_needs_attention">Needs Attention</string>
+    <string name="home_needs_attention_count">%1$d items need your review</string>
+    <string name="home_month_summary">This month</string>
+    <string name="home_income">Income</string>
+    <string name="home_expenses">Expenses</string>
+    <string name="home_net">Net</string>
+
+    <!-- Backup -->
+    <string name="backup_title">Backup</string>
+    <string name="backup_passphrase_hint">Backup passphrase</string>
+    <string name="backup_passphrase_help">Use at least 12 characters or several random words. If you lose this passphrase and have no recovery key, the backup cannot be opened.</string>
+    <string name="backup_recovery_title">Recovery key</string>
+    <string name="backup_recovery_body">Write down these 24 words on paper and keep them safe. Anyone with these words can open every backup. They cannot be recovered if lost.</string>
+    <string name="backup_unencrypted_warning">This file contains your financial history and is NOT protected. Anyone who gets it can read it.</string>
+
+    <!-- Errors (plain language for FTBK_* codes) -->
+    <string name="error_not_a_backup">This isn\'t a FinTrack backup file.</string>
+    <string name="error_update_app">Update FinTrack to open this file.</string>
+    <string name="error_wrong_passphrase">That passphrase didn\'t work.</string>
+    <string name="error_file_damaged">The file is damaged.</string>
+    <string name="error_file_incomplete">The file is incomplete. Try the copy again.</string>
+    <string name="error_file_changed">The file was changed or damaged.</string>
+    <string name="error_file_unsafe">The file looks unsafe and was not opened.</string>
+
+    <!-- Settings -->
+    <string name="settings_delete_all">Delete all data</string>
+    <string name="settings_delete_all_confirm">This removes your ledger, messages, keys, and backup settings from this phone. Backup files you saved elsewhere remain and must be deleted separately. This cannot be undone.</string>
+</resources>
