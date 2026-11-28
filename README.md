@@ -11,7 +11,7 @@ the phone. Everything can be exported or restored on a new phone from one encryp
 ## Quick links
 
 - [Master plan](docs/PLAN.md) · [Kickoff checklist](docs/KICKOFF.md) · [Status log](docs/STATUS.md)
-- [`.ftbk` backup spec](docs/formats/ftbk-spec.md) · [Threat model](docs/privacy/threat-model.md)
+- [`.ftbk` backup spec](docs/formats/ftbk-spec.md) · [Threat model](docs/privacy/threat-model.md) · [Data schema](docs/data-schema.md)
 - [Contracts v1](contracts/README.md) · [Agent tasks](tasks/) · [Test corpus](test-corpus/README.md)
 - [Security policy](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 
