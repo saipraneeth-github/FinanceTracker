@@ -63,10 +63,10 @@ jobs:
           gradle --no-daemon --stacktrace check assembleDebug > /tmp/build.log 2>&1
           code=$?
           if [ $code -ne 0 ]; then
-            grep -iE "error|exception|failed|^e: " /tmp/build.log | tail -n 30 | while IFS= read -r line; do
-              clean=$(printf '%s' "$line" | tr -d '\r' | cut -c1-900)
-              echo "::error::$clean"
-            done
+            emit() { clean=$(printf '%s' "$1" | tr -d '\r' | cut -c1-900); echo "::error file=build.gradle.kts::$clean"; }
+            grep -A 12 -m 1 "What went wrong" /tmp/build.log | while IFS= read -r line; do emit "$line"; done
+            grep -E "^e: " /tmp/build.log | head -n 5 | while IFS= read -r line; do emit "$line"; done
+            grep -E "FAILED[[:space:]]*$" /tmp/build.log | grep -v "checkKotlinGradlePluginConfigurationErrors" | head -n 5 | while IFS= read -r line; do emit "$line"; done
             exit $code
           fi
           tail -n 25 /tmp/build.log
@@ -93,10 +93,10 @@ jobs:
           gradle --no-daemon :contracts:jvmTest > /tmp/test.log 2>&1
           code=$?
           if [ $code -ne 0 ]; then
-            grep -iE "error|exception|failed|^e: " /tmp/test.log | tail -n 30 | while IFS= read -r line; do
-              clean=$(printf '%s' "$line" | tr -d '\r' | cut -c1-900)
-              echo "::error::$clean"
-            done
+            emit() { clean=$(printf '%s' "$1" | tr -d '\r' | cut -c1-900); echo "::error file=build.gradle.kts::$clean"; }
+            grep -A 12 -m 1 "What went wrong" /tmp/test.log | while IFS= read -r line; do emit "$line"; done
+            grep -E "^e: " /tmp/test.log | head -n 5 | while IFS= read -r line; do emit "$line"; done
+            grep -E "FAILED[[:space:]]*$" /tmp/test.log | grep -v "checkKotlinGradlePluginConfigurationErrors" | head -n 5 | while IFS= read -r line; do emit "$line"; done
             exit $code
           fi
           tail -n 25 /tmp/test.log
