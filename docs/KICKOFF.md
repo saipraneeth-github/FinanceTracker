@@ -4,12 +4,12 @@ Use this to start agents in parallel. Each agent claims its task in `/tasks/<ID>
 
 ## Day 1–2 (M0, week 1)
 
-- [x] **A0-001** Gradle multi-module + Kotlin Multiplatform layout (`settings.gradle.kts`, pinned catalog, `:app` shell without INTERNET) — CI to verify (`.github/workflows/ci.yml`). ADR 0001.
+- [x] **A0-001** Gradle multi-module + Kotlin Multiplatform layout (`settings.gradle.kts`, pinned catalog, `:app` shell without INTERNET) — **CI green** (`.github/workflows/ci.yml`). ADR 0001.
 - [x] **A0-002** Contracts v1 published in `/contracts` (KMP layout, fakes, `commonTest` smoke suite).
 - [x] **A0-003** JSON Schemas for all records + `.ftbk` manifest in `/contracts/schemas` (on-disk conventions documented).
 - [ ] **A0-004** Branch protection + CODEOWNERS placeholders replaced — **owner action** (PR template, STATUS, RFC/ADR folders done).
 - [x] **A0-005** Default category taxonomy + reason-code enum as shared contract constants (`Categories.kt`, `Review.kt`).
-- [x] **A10-001** CI skeleton: repo checks (PII, schemas, packs, no-INTERNET gate) + Gradle `check assembleDebug` + contracts `jvmTest`.
+- [x] **A10-001** CI skeleton: repo checks (PII, schemas, packs, no-INTERNET gate) + Gradle `check assembleDebug` + contracts `jvmTest` — **CI green**.
 - [x] **A10-002 / A10-003** Synthetic corpus v1 — 45 items `test-corpus/india/corpus.ndjson` (synthetic only; OTP/promo/spam drop cases; lakh grouping; multipart; Hindi; emoji; multi-currency).
 - [x] **A10-004** PII scanner (`tools/validate.py`) + CI gate. (Automatic redaction check for intake samples pending owner samples.)
 - [ ] **A5-001** DB schema draft (integer paise, UTC timestamps).

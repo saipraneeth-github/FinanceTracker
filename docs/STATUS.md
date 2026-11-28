@@ -2,6 +2,14 @@
 
 Newest entries first. Every agent appends after each work session (see CONTRIBUTING §7).
 
+## 2026-11-28, A0 (CI green on PR #2)
+- Done: PR #2 went **fully green in CI** — repo checks, `gradle check assembleDebug`, and `:contracts:jvmTest`. Fixes below were all diagnosed without the Actions logs API (it is not reachable from the authoring sandbox, so CI prints high-signal failure lines as annotations): (1) root project no longer declares plugins — the AGP `application` artifact was on the parent classpath and broke `com.android.library` resolution (`InvalidPluginRequestException`); (2) `:modules:import` namespace renamed to `fintrack.imports` (`import` is a Java keyword); (3) `kotlin.time.Instant` does not exist in the Kotlin 2.0.20 stdlib (it ships in 2.1.x) — contracts now use `kotlinx-datetime` 0.6.2; (4) KMP common `compilerOptions` has no `jvmTarget` — set per target (`jvm{}`/`androidTarget{}`) with `@file:OptIn(ExperimentalKotlinGradlePluginApi::class)`; (5) `Instant.now()` is error-level deprecated in kotlinx-datetime 0.6.2 → `Clock.System.now()`; (6) added `gradle.properties` (`android.useAndroidX=true`, `nonTransitiveRClass`); (7) `actions/setup-java@v5`; (8) CI failure extractor narrowed to `What went wrong` / `^e: ` / `FAILED` task lines. Verified green twice in a row (runs 46132528422).
+- Next: owner reviews PR #2; A2 parser engine + example pack runner against the corpus (A2/A10); owner supplies redacted real samples; CODEOWNERS/branch protection; PLAN §2 defaults confirmation; **lawyer review of `docs/privacy/notice*.md` and the threat model before any public launch**.
+- Blocked by: owner actions (unchanged); real bank template packs remain `needs-real-sample`.
+- Ideas / RFCs proposed: none new. ADR 0001 amended in spirit by the fixes above (details in PR #2 commits).
+- Assumptions made: CI is the build verifier until a real JDK/Gradle/Android SDK environment is available; Gradle wrapper still deferred (ADR 0001).
+- Open questions for the owner: (unchanged — see entry below.)
+
 ## 2026-11-28, A0 (M0 build)
 - Done:
   - Gradle multi-module layout: `settings.gradle.kts`, root `build.gradle.kts`, pinned version catalog (Kotlin 2.0.20, AGP 8.5.2, Gradle 8.10.2 in CI, compileSdk 34 / minSdk 26), KMP (`jvm()` + `androidTarget()`) contracts + 11 modules, Android app shell (no INTERNET permission, `allowBackup=false`), design-system module. ADR 0001 records the decisions (incl. no wrapper JAR yet).
