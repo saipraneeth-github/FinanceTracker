@@ -69,13 +69,14 @@ jobs:
           gradle --no-daemon --stacktrace check assembleDebug > /tmp/build.log 2>&1
           code=$?
           if [ $code -ne 0 ]; then
-            emit() { clean=$(printf '%s' "$1" | tr -d '\r' | cut -c1-900); echo "::error file=build.gradle.kts::$clean"; }
-            grep -A 12 -m 1 "What went wrong" /tmp/build.log | while IFS= read -r line; do emit "$line"; done
-            grep -E "^e: " /tmp/build.log | head -n 8 | while IFS= read -r line; do emit "$line"; done
-            grep -E "Caused by: |Compilation error|error: |Exception" /tmp/build.log | sort | uniq -c | sort -rn | head -n 12 | while IFS= read -r line; do emit "$line"; done
-            grep -E "FAILED[[:space:]]*$" /tmp/build.log | grep -v "checkKotlinGradlePluginConfigurationErrors" | head -n 5 | while IFS= read -r line; do emit "$line"; done
-            echo "---- last 15 log lines ----"
-            tail -n 15 /tmp/build.log | while IFS= read -r line; do emit "tail: $line"; done
+            {
+              echo "Gradle failed with exit $code. High-signal log excerpts:"
+              echo "===== e:/error/cause lines ====="
+              grep -E "^e: |^w: |Caused by: |Could not find|Could not resolve|Compilation error|What went wrong|Execution failed" /tmp/build.log | head -n 40
+              echo "===== last 25 lines ====="
+              tail -n 25 /tmp/build.log
+            } | tr -d '\r' | sed -e 's/%/%25/g' | awk '{printf "%s%%0A", $0}' | cut -c1-12000 > /tmp/annotation.txt
+            echo "::error file=build.gradle.kts::$(cat /tmp/annotation.txt)"
             exit $code
           fi
           tail -n 25 /tmp/build.log
