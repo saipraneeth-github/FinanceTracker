@@ -12,9 +12,9 @@ Use this to start agents in parallel. Each agent claims its task in `/tasks/<ID>
 - [x] **A10-001** CI skeleton: repo checks (PII, schemas, packs, no-INTERNET gate) + Gradle `check assembleDebug` + contracts `jvmTest` — **CI green**.
 - [x] **A10-002 / A10-003** Synthetic corpus v1 — 45 items `test-corpus/india/corpus.ndjson` (synthetic only; OTP/promo/spam drop cases; lakh grouping; multipart; Hindi; emoji; multi-currency).
 - [x] **A10-004** PII scanner (`tools/validate.py`) + CI gate. (Automatic redaction check for intake samples pending owner samples.)
-- [ ] **A5-001** DB schema draft (integer paise, UTC timestamps).
-- [ ] **A6-001** Design system tokens + amount component (sign + icon, never color alone).
-- [ ] **A9-001** Threat model review (draft at `docs/privacy/threat-model.md` v1.0).
+- [x] **A5-001** DB schema draft (integer paise, UTC timestamps) — `DatabaseSchema.kt`, `docs/data-schema.md`; SQLCipher wiring remains A5-002.
+- [x] **A6-001** Design system tokens + amount component (sign + icon, never color alone) — light/dark themes, `AmountFormatter`/`AmountText`, unit tests.
+- [x] **A9-001** Threat model review — v1.0 reviewed 2026-11-28; Google Play-first decision recorded; privacy/DPDP legal review still pending.
 
 ## Week 2–3 (M1)
 
@@ -27,10 +27,11 @@ Use this to start agents in parallel. Each agent claims its task in `/tasks/<ID>
 
 ## Owner actions (do in parallel)
 
-1. Collect 20–30 **redacted** real SMS samples per institution → `/test-corpus` (see `test-corpus/README.md`). This is the single most valuable contribution.
-2. Confirm/change PLAN §2 defaults.
+1. Collect 20–30 **redacted** real SMS samples per institution → `/test-corpus` (see `test-corpus/README.md`). Synthetic only until then.
+2. PLAN §2 defaults confirmed unchanged by owner (2026-11-28).
 3. Create GitHub repo settings, replace CODEOWNERS placeholders, enable branch protection + required CI.
 4. Arrange **legal review** of the privacy notice (EN + HI drafts in `docs/privacy/notice*.md`) and DPDP Act compliance before public launch.
+5. **Google Play chosen as primary distribution channel** — SMS Permissions Declaration + core-functionality justification required (A9-013); F-Droid/direct APK fallback if Play rejects.
 
 ## Rules for every agent
 

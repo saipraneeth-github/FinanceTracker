@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fintrack_ink">#1B1F24</color>
+    <color name="fintrack_on_surface">#1B1F24</color>
+    <color name="fintrack_surface">#FFFFFF</color>
+    <color name="fintrack_surface_variant">#EEF1F4</color>
+    <color name="fintrack_primary">#0B4F6C</color>
+    <color name="fintrack_on_primary">#FFFFFF</color>
+    <color name="fintrack_secondary">#5B6770</color>
+    <color name="fintrack_error">#A61B1B</color>
+    <color name="fintrack_success">#0F6B3A</color>
+    <color name="amount_debit">#8A2B0F</color>
+    <color name="amount_credit">#0F5C34</color>
+    <color name="amount_neutral">#1B1F24</color>
+</resources>

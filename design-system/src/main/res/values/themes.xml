@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FinTrack" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/fintrack_primary</item>
+        <item name="android:colorBackground">@color/fintrack_surface</item>
+        <item name="android:textColorPrimary">@color/fintrack_on_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

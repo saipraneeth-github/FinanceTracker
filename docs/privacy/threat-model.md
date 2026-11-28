@@ -123,7 +123,7 @@ Severity: H = high, M = medium, L = low. "Owner" is the agent responsible for th
 | C1 | Processing without valid consent | Explicit, specific consent screen before any SMS access, in English and Hindi, with a plain statement of what is read and why. Consent can be withdrawn by revoking the permission and deleting data. | A9, A11 |
 | C2 | No way to delete data | "Delete all data" in Settings removes the DB, keys, caches, and scheduled-backup configuration. It states that backup files the user saved elsewhere remain and must be deleted separately. | A5, A6 |
 | C3 | Misleading privacy claims | The privacy notice states only what the code does. Claims are tested (for example no INTERNET permission). Update the notice with every data-flow change. | A9 |
-| C4 | Play Store policy non-compliance for SMS | Prepare the Permissions Declaration with a clear core-functionality justification. Distribute through F-Droid and APK first. | A9, A0 |
+| C4 | Play Store policy non-compliance for SMS | **Owner decision 2026-11-28: Google Play is primary.** Prepare the SMS Permissions Declaration with a core-functionality justification before any Play submission; keep F-Droid/direct APK as fallback if Play rejects the declaration. The app remains unusable without the user's own SMS grant, so the declaration must not overstate functionality. | A9, A0 |
 
 ## 6. Permissions Inventory
 
@@ -224,3 +224,4 @@ The in-app notice, in English and Hindi, must say in plain language:
 | Date | Reviewer | Changes |
 |---|---|---|
 | (initial) | A9 | Draft v1.0 created |
+| 2026-11-28 | A0 acting at owner direction | M0 review at owner request: Google Play chosen as primary channel (SMS Permissions Declaration + core-functionality justification required; F-Droid/direct APK fallback retained). Legal review of privacy notice and DPDP statements is still pending and remains a launch blocker. No mitigations weakened; `INTERNET` remains forbidden. A9-002 remains open until the network/permission check explicitly covers the Play merged-manifest path. Next milestone review must re-check Play declaration, DPDP wording, and any notification-listener design before v0.5. |

@@ -64,14 +64,14 @@ Any default can be changed by the owner. A change goes through an RFC and update
 - XLSX, PDF, OFX/QIF export; CSV and OFX import with the mapping wizard
 
 **v1.0**
-- Statement PDF import, reports and charts, template-pack contribution flow, full accessibility audit, F-Droid release, Play Store declaration
+- Statement PDF import, reports and charts, template-pack contribution flow, full accessibility audit, Google Play release with SMS Permissions Declaration (F-Droid/direct APK fallback)
 
 **v2 (not committed)**
 - iOS via file import, optional end-to-end encrypted sync, split expenses, investments
 
 ## 4. Platform and Compliance (India)
 
-- **SMS access is Android only.** Reading SMS needs `READ_SMS` and `RECEIVE_SMS`. Google Play restricts these for finance apps and may reject the app. Distribute through **F-Droid and direct APK first**, and file the Play Permissions Declaration in parallel.
+- **SMS access is Android only.** Reading SMS needs `READ_SMS` and `RECEIVE_SMS`. Google Play restricts these for finance apps and may reject the app. **Decision (owner, 2026-11-28): Google Play is the primary distribution channel**, with a prepared SMS Permissions Declaration and core-functionality justification. Keep **F-Droid and direct APK as the fallback** if Play rejects or removes the declaration; never rely on a channel that cannot ship without permission approval.
 - **Auto Backup is disabled** for app data. Keystore keys cannot move between devices, and silent cloud copies conflict with the privacy goal.
 - **Privacy law.** India's Digital Personal Data Protection Act, 2023 may apply to a public release. On-device processing with no collection lowers the risk, but A9 must document: explicit consent, stated purpose, a deletion path ("Delete all data"), and a plain-language notice in English and Hindi. **Have a qualified lawyer review before public launch.** Verify the Act and its Rules as currently in force.
 - **No credentials, ever.** The app never asks for net-banking passwords, full card numbers, CVV, or UPI PINs.
@@ -288,7 +288,7 @@ Build, unit tests, template-pack tests, corpus accuracy regression (must not dro
 | **M1 (weeks 2-3)** | A1 ingestion and filter. A2 parser and P1 packs. A5 DB and repositories. A6 ledger screens on fakes. A10 corpus v1 |
 | **M2 (weeks 4-5)** | A3 categorizer. A4 queue. A8 dedup. A5 `.ftbk` backup and restore. A11 Hindi and accessibility audit 1 |
 | **M3 (weeks 6-7)** | A7 budgets and goals. A5 exports. A12 CSV import. A9 security review. A10 performance tests |
-| **M4 (week 8)** | Bug bash, docs, F-Droid and APK beta, Play declaration prep |
+| **M4 (week 8)** | Bug bash, docs, Play-first beta with Permissions Declaration; F-Droid/direct APK fallback prepared if rejected |
 | **v0.5+** | P2 packs, notification listener, recurring detection, OFX, statement PDFs, iOS feasibility RFC |
 
 Durations are estimates and depend on how many agents run in parallel.
@@ -297,7 +297,7 @@ Durations are estimates and depend on how many agents run in parallel.
 
 | Risk | Mitigation |
 |---|---|
-| Play Store rejects SMS permission | F-Droid and APK first, prepared declaration, notification and import fallbacks |
+| Play Store rejects SMS permission | Fall back to F-Droid and direct APK; keep notification and import fallbacks; document the rejection and resubmit declaration only with owner approval |
 | Bank SMS formats change | Declarative packs, community contributions, sample reporter |
 | Wrong amounts erode trust | Confidence thresholds, Needs Attention, explanations everywhere |
 | Lost backup passphrase | Warnings, optional recovery key, test-restore prompt after first backup |

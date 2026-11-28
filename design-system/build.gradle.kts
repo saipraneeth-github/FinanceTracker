@@ -25,4 +25,6 @@ kotlin {
 
 dependencies {
     api(project(":contracts"))
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlin.test)
 }
