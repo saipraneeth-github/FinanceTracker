@@ -1,14 +1,13 @@
 // FinTrack Contracts v1 — In-memory fakes for every interface (A0-002).
 // Every agent builds against these until the real module lands.
 
-@file:OptIn(kotlin.time.ExperimentalTime::class)
 
 package fintrack.contracts
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
-import kotlin.time.Instant
+import kotlinx.datetime.Instant
 
 class FakeMessageSource(private val messages: List<RawSms> = emptyList()) : MessageSource {
     override fun backfill(since: Instant?): Flow<RawSms> =

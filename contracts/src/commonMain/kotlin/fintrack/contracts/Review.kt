@@ -1,10 +1,9 @@
 // FinTrack Contracts v1 — Review queue types (PLAN §7). Owner: A0.
 
-@file:OptIn(kotlin.time.ExperimentalTime::class)
 
 package fintrack.contracts
 
-import kotlin.time.Instant
+import kotlinx.datetime.Instant
 
 enum class ReasonCode {
     UNPARSED_FINANCIAL,

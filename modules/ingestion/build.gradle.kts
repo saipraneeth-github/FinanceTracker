@@ -9,6 +9,10 @@ kotlin {
     jvm()
     androidTarget()
 
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+
     sourceSets {
         commonMain.dependencies {
             api(project(":contracts"))
@@ -22,6 +26,10 @@ kotlin {
 android {
     namespace = "fintrack.ingestion"
     compileSdk = 34
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
     defaultConfig {
         minSdk = 26
     }

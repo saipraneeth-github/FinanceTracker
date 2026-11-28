@@ -1,11 +1,10 @@
 // FinTrack Contracts v1 — Interfaces (PLAN §12). Owner: A0.
 // Code only against these. Use Fakes.kt until real modules land.
 
-@file:OptIn(kotlin.time.ExperimentalTime::class)
 
 package fintrack.contracts
 
-import kotlin.time.Instant
+import kotlinx.datetime.Instant
 
 // ---- Ingestion (A1) ----
 data class RawSms(val id: Id, val sender: String, val body: String, val receivedAt: Instant)

@@ -1,5 +1,4 @@
 // FinTrack contracts v1 — smoke tests. CI runs these (A10-001).
-@file:OptIn(kotlin.time.ExperimentalTime::class)
 
 package fintrack.contracts
 
@@ -47,11 +46,11 @@ class ContractsSmokeTest {
         val item = ReviewItem(
             id = "item-1",
             reasonCode = ReasonCode.UNPARSED_FINANCIAL,
-            createdAt = kotlin.time.Instant.fromEpochMilliseconds(0),
+            createdAt = kotlinx.datetime.Instant.fromEpochMilliseconds(0),
         )
         queue.enqueue(item)
         assertNotNull(queue)
-        val result = FakeParser().parse(RawSms("m1", "VM-EXBANK", "synthetic", kotlin.time.Instant.fromEpochMilliseconds(0)))
+        val result = FakeParser().parse(RawSms("m1", "VM-EXBANK", "synthetic", kotlinx.datetime.Instant.fromEpochMilliseconds(0)))
         val unparsed = result as ParseResult.Unparsed
         assertTrue(unparsed.explanation.isNotBlank())
         assertEquals("UNPARSED_FINANCIAL", unparsed.reason)

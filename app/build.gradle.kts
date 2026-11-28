@@ -8,6 +8,10 @@ plugins {
 android {
     namespace = "fintrack.app"
     compileSdk = 34
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
 
     defaultConfig {
         applicationId = "in.fintrack.app"
@@ -23,6 +27,12 @@ android {
             isShrinkResources = true
             // Signing is configured in CI via secrets (see A0-009 / A9). Debug builds use the debug key.
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
 
