@@ -36,7 +36,9 @@ object AmountFormatter {
             AmountDirection.CREDIT -> "+"
             AmountDirection.NEUTRAL -> ""
         }
-        val text = if (currency == "INR") "$sign₹$grouped.$fraction" else "$sign$symbol $grouped.$fraction"
+        val isKnownSymbol = currency.uppercase() in setOf("INR", "USD", "EUR", "GBP")
+        val separator = if (isKnownSymbol) "" else " "
+        val text = if (currency == "INR") "$sign₹$grouped.$fraction" else "$sign$symbol$separator$grouped.$fraction"
         val icon = when (direction) {
             AmountDirection.DEBIT -> AmountSemantics.DEBIT_ICON
             AmountDirection.CREDIT -> AmountSemantics.CREDIT_ICON
