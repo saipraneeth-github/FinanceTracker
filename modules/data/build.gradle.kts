@@ -18,6 +18,10 @@ kotlin {
         commonMain.dependencies {
             api(project(":contracts"))
         }
+        androidMain.dependencies {
+            // Audited SQLCipher build; all crypto remains inside libsodium/SQLCipher/Android Keystore.
+            implementation(libs.sqlcipher.android)
+        }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
         }
