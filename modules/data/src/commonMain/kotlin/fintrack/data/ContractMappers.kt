@@ -54,7 +54,7 @@ private fun asLong(v: Any, col: String): Long = when (v) {
     is Int -> v.toLong()
     is Short -> v.toLong()
     is Byte -> v.toLong()
-    is Double -> if (v == kotlin.math.floor(v) && !v.isNaN() && !v.isInfinite()) v.toLongExact() else throw RowMappingException("column '$col' not an integer: $v")
+    is Double -> if (v == kotlin.math.floor(v) && !v.isNaN() && !v.isInfinite()) v.toLong() else throw RowMappingException("column '$col' not an integer: $v")
     is Float -> if (v == Math.floor(v.toDouble()).toFloat()) v.toLong() else throw RowMappingException("column '$col' not an integer: $v")
     is String -> v.trim().toLongOrNull() ?: throw RowMappingException("column '$col' not an integer: '$v'")
     else -> throw RowMappingException("column '$col' has unexpected type ${v::class.simpleName}")
@@ -208,7 +208,8 @@ fun resolutionFromRow(type: String?, payload: String?): Resolution? {
 fun accountToRow(account: Account, updatedAt: String): Row {
     if (account.openingBalanceMinor < 0) throw RowMappingException("openingBalanceMinor must be >= 0, was ${account.openingBalanceMinor}")
     if (account.currency.length != 3) throw RowMappingException("currency must be a 3-letter code, was '${account.currency}'")
-    if (account.last4 != null && !Regex("[0-9]{4}").matches(account.last4)) throw RowMappingException("last4 must be exactly 4 digits, was '${account.last4}'")
+    val last4 = account.last4
+    if (last4 != null && !Regex("[0-9]{4}").matches(last4)) throw RowMappingException("last4 must be exactly 4 digits, was '$last4'")
     return mapOf(
         "id" to account.id,
         "name" to account.name,
