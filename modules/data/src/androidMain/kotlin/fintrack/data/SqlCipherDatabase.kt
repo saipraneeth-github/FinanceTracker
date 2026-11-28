@@ -101,12 +101,8 @@ class SqlCipherDatabase(private val context: Context) {
         database.execSQL("PRAGMA cipher_memory_security = ON")
         DatabaseSchema.createStatements.forEach(database::execSQL)
         DatabaseSchema.indexStatements.forEach(database::execSQL)
-        val version = try {
-            database.rawQuery("SELECT version FROM schema_meta ORDER BY rowid LIMIT 1", emptyArray()).use { cursor ->
-                if (cursor.moveToFirst()) cursor.getInt(0) else null
-            }
-        } catch (exception: IllegalStateException) {
-            throw IllegalStateException("FinTrack database metadata is unreadable", exception)
+        val version = database.rawQuery("SELECT version FROM schema_meta ORDER BY rowid LIMIT 1", emptyArray()).use { cursor ->
+            if (cursor.moveToFirst()) cursor.getInt(0) else null
         }
         when {
             version == null -> database.execSQL("INSERT INTO schema_meta(version, applied_at) VALUES (${DatabaseSchema.SCHEMA_VERSION}, '${Clock.System.now()}')")
