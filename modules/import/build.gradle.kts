@@ -20,7 +20,7 @@ kotlin {
 }
 
 android {
-    namespace = "fintrack.import"
+    namespace = "fintrack.imports"
     compileSdk = 34
     defaultConfig {
         minSdk = 26
