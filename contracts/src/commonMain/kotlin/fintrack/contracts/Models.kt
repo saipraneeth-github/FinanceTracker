@@ -1,9 +1,10 @@
 // FinTrack Contracts v1 — Data models (PLAN §8). Owner: A0.
 // Kotlin Multiplatform-ready. No Android dependencies. Money = integer paise.
 
+
 package fintrack.contracts
 
-import kotlin.time.Instant
+import kotlinx.datetime.Instant
 
 typealias Id = String // UUID, stable across backup/restore
 

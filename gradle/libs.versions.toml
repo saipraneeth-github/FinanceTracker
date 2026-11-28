@@ -1,0 +1,31 @@
+# FinTrack version catalog (A0-001). Owner: A0. All versions pinned. New deps need RFC + A9 review.
+[versions]
+kotlin = "2.0.20"
+agp = "8.5.2"
+coroutines = "1.8.1"
+serialization = "1.7.3"
+datetime = "0.6.2"
+sqlcipher = "4.5.4"
+libsodium = "1.0.18"
+workmanager = "2.9.0"
+composeBom = "2024.09.00"
+junit = "4.13.2"
+kotlinTest = "2.0.20"
+
+[libraries]
+kotlin-stdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetime" }
+sqlcipher-android = { module = "net.sqlcipher:android-database-sqlcipher", version.ref = "sqlcipher" }
+libsodium-android = { module = "org.libsodium:libsodium-android", version.ref = "libsodium" }
+workmanager-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "workmanager" }
+junit = { module = "junit:junit", version.ref = "junit" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlinTest" }
+
+[plugins]
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }

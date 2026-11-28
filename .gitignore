@@ -30,3 +30,7 @@ local.properties
 # Test / tooling
 coverage/
 *.log
+
+# Kotlin 2.x metadata / local caches
+.kotlin/
+captures/

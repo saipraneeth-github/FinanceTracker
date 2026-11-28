@@ -2,15 +2,40 @@
 
 Newest entries first. Every agent appends after each work session (see CONTRIBUTING §7).
 
+## 2026-11-28, A0 (CI green on PR #2)
+- Done: PR #2 went **fully green in CI** — repo checks, `gradle check assembleDebug`, and `:contracts:jvmTest`. Fixes below were all diagnosed without the Actions logs API (it is not reachable from the authoring sandbox, so CI prints high-signal failure lines as annotations): (1) root project no longer declares plugins — the AGP `application` artifact was on the parent classpath and broke `com.android.library` resolution (`InvalidPluginRequestException`); (2) `:modules:import` namespace renamed to `fintrack.imports` (`import` is a Java keyword); (3) `kotlin.time.Instant` does not exist in the Kotlin 2.0.20 stdlib (it ships in 2.1.x) — contracts now use `kotlinx-datetime` 0.6.2; (4) KMP common `compilerOptions` has no `jvmTarget` — set per target (`jvm{}`/`androidTarget{}`) with `@file:OptIn(ExperimentalKotlinGradlePluginApi::class)`; (5) `Instant.now()` is error-level deprecated in kotlinx-datetime 0.6.2 → `Clock.System.now()`; (6) added `gradle.properties` (`android.useAndroidX=true`, `nonTransitiveRClass`); (7) `actions/setup-java@v5`; (8) CI failure extractor narrowed to `What went wrong` / `^e: ` / `FAILED` task lines. Verified green twice in a row (runs 46132528422).
+- Next: owner reviews PR #2; A2 parser engine + example pack runner against the corpus (A2/A10); owner supplies redacted real samples; CODEOWNERS/branch protection; PLAN §2 defaults confirmation; **lawyer review of `docs/privacy/notice*.md` and the threat model before any public launch**.
+- Blocked by: owner actions (unchanged); real bank template packs remain `needs-real-sample`.
+- Ideas / RFCs proposed: none new. ADR 0001 amended in spirit by the fixes above (details in PR #2 commits).
+- Assumptions made: CI is the build verifier until a real JDK/Gradle/Android SDK environment is available; Gradle wrapper still deferred (ADR 0001).
+- Open questions for the owner: (unchanged — see entry below.)
+
+## 2026-11-28, A0 (M0 build)
+- Done:
+  - Gradle multi-module layout: `settings.gradle.kts`, root `build.gradle.kts`, pinned version catalog (Kotlin 2.0.20, AGP 8.5.2, Gradle 8.10.2 in CI, compileSdk 34 / minSdk 26), KMP (`jvm()` + `androidTarget()`) contracts + 11 modules, Android app shell (no INTERNET permission, `allowBackup=false`), design-system module. ADR 0001 records the decisions (incl. no wrapper JAR yet).
+  - **A0-002/A0-005:** Contracts v1 moved to KMP source layout with a commonTest smoke suite (taxonomy uniqueness, threshold order, reason-code labels, fake behavior). CI runs `:contracts:jvmTest`.
+  - **A0-003:** JSON Schemas for all records (account, transaction, source_message, merchant, category, rule, budget, goal, review_item, import_batch, template_pack) + `.ftbk` manifest; on-disk enum/field conventions documented in `contracts/schemas/README.md`.
+  - **A10-001:** `.github/workflows/ci.yml` — repo checks (PII scan, schemas/NDJSON, pack lint, no-INTERNET gate) + Gradle `check assembleDebug`.
+  - **A10-002/A10-003:** Synthetic corpus v1: `test-corpus/india/corpus.ndjson` — 45 items, `origin: synthetic`, fictional senders only (VM-EXBANK/VM-EXCARD/VM-EXWALLET), covering debits, credits, UPI, card, ATM, NEFT/IMPS/RTGS, standing instructions, EMI, refunds, reversals, failed txn, balance-only, OTPs/promos/spam (drop), own-account transfer, duplicates, multipart, Hindi, emoji, date variants, lakh/Indian grouping, multi-currency, empty body. `test-corpus/india/item.schema.json` + `tools/validate.py` gate them.
+  - **A10-004:** `tools/validate.py` (PII scan: Aadhaar/PAN/Indian mobile/card-like/email + schema & pack checks) and `tools/check_no_internet.py` — both run clean and were negative-tested locally. Python 3.11/3.12 verified.
+  - Privacy notices drafted, plain language, EN + HI: `docs/privacy/notice.md`, `docs/privacy/notice_hi.md` — **DRAFT, lawyer review required before launch** (tracked, launch blocker).
+- Next: get CI green on the PR; owner supplies redacted real samples; A2 implements the parser engine against the synthetic example pack; A6 starts Compose UI in M1; add Gradle wrapper from a real dev machine.
+- Blocked by:
+  - No JDK/Gradle/Android SDK/network access to Maven Central, Google or plugins.gradle.org in this authoring sandbox — the Gradle build **cannot be run locally here**. First green CI run is the proof of `check assembleDebug`.
+  - Owner: 20–30 redacted real SMS samples per institution; CODEOWNERS placeholder replacement + branch protection; PLAN §2 confirmation; **lawyer review** of the privacy notice and threat model before public launch.
+- Ideas / RFCs proposed: ADR 0001 (build/CI/conventions). No product RFCs yet.
+- Assumptions made: (1) On-disk JSON enums are snake_case lowercase (UPPER_SNAKE Kotlin constants, `@SerialName` to be added with serialization wiring — A5). (2) `reasonCode` stays UPPER_SNAKE on disk. (3) Hindi corpus item and Hindi financial parsing are P2 (Hindi templates land with the Hindi UX milestone). (4) Counts in `.ftbk` manifest remain unauthenticated until payload is verified — unchanged from spec.
+- Open questions for the owner:
+  1. **Redacted real SMS samples (highest value):** please collect 20–30 redacted samples per institution (SBI, HDFC, ICICI, Axis, Kotak banks + cards) via `test-corpus/README.md`. Until then all packs stay `needs-real-sample`.
+  2. Confirm or change any default in PLAN §2 (backup encryption, auto-backup retention, recovery key).
+  3. Replace `@YOUR_GITHUB_USERNAME` / `@YOUR_ORG` in CODEOWNERS; create GitHub repo settings + branch protection.
+  4. **Legal review required:** privacy notice (EN + HI drafts ready) and DPDP Act 2023 statements before any public launch.
+  5. Confirm F-Droid / direct APK as primary channel (Play SMS policy risk).
+
 ## 2026-11-28, A0 (scaffold)
 - Done: Repo scaffolded from the 18 planning files (PLAN, CONTRIBUTING, CODEOWNERS, ftbk-spec, threat model, tasks A0–A12). Added LICENSE (Apache-2.0), CODE_OF_CONDUCT.md, SECURITY.md draft, .gitignore, PR template, contracts v1 starter (Kotlin interfaces + data models + fakes), JSON Schema starters, Hindi/English string starters, kickoff checklist, and placeholder folders for all modules, template-packs, test-corpus, locales, and tools.
 - Next: A0-001 Gradle/KMP layout; A0-002 contracts review; A10-001 CI skeleton; A5-001 schema draft; A6-001 design system; A9-001 threat model review.
 - Blocked by: none
 - Ideas / RFCs proposed: none yet. First RFCs expected: regex engine choice (A2), SQLCipher + libsodium bindings (A5/A9).
 - Assumptions made: (1) `.ftbk` uses a random DEK wrapped by passphrase (Argon2id → XChaCha20-Poly1305) and optionally by an X25519 sealed box to a recovery public key, so one printed 24-word key opens every backup — per the updated spec in `docs/formats/ftbk-spec.md` §5. (2) All bank sender IDs/formats are `needs-real-sample` until the owner supplies redacted real samples; no synthetic sample is presented as real. (3) Working name "FinTrack" kept; repo name "FinanceTracker" is the GitHub slug.
-- Open questions for the owner:
-  1. **Redacted real SMS samples (highest value):** please collect 20–30 redacted samples per institution (SBI, HDFC, ICICI, Axis, Kotak banks + cards) and add them via the intake process in `test-corpus/README.md`. Until then all packs stay `needs-real-sample`.
-  2. Confirm or change any default in PLAN §2 (especially backup encryption, auto-backup retention, recovery key).
-  3. Replace `@YOUR_GITHUB_USERNAME` / `@YOUR_ORG` placeholders in CODEOWNERS and create the GitHub repo + branch protection.
-  4. **Legal review required:** have a qualified lawyer review the privacy notice and DPDP Act, 2023 compliance statements before any public launch (see threat model §5.6 and PLAN §4). This is a launch blocker.
-  5. Confirm F-Droid / direct APK distribution as primary channel (Play SMS policy risk).
+- Open questions for the owner: (see questions 1–5 in the entry above.)

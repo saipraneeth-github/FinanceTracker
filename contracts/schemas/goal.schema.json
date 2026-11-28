@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fintrack.example/contracts/schemas/goal.schema.json",
+  "title": "Goal",
+  "type": "object",
+  "required": ["id", "name", "targetMinor"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string", "minLength": 1 },
+    "targetMinor": { "type": "integer", "minimum": 0 },
+    "savedMinor": { "type": "integer", "minimum": 0 },
+    "deadline": { "type": ["string", "null"], "format": "date-time" },
+    "linkedAccountId": { "type": ["string", "null"] }
+  },
+  "additionalProperties": true
+}

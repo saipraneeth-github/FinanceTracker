@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fintrack.example/contracts/schemas/category.schema.json",
+  "title": "Category",
+  "type": "object",
+  "required": ["id", "name", "kind"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "parentId": { "type": ["string", "null"] },
+    "icon": { "type": "string" },
+    "kind": { "enum": ["expense", "income", "transfer"] }
+  },
+  "additionalProperties": true
+}
