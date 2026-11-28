@@ -17,6 +17,7 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api(project(":contracts"))
+            implementation(libs.kotlinx.serialization.json)
         }
         androidMain.dependencies {
             // Audited SQLCipher build; all crypto remains inside libsodium/SQLCipher/Android Keystore.
